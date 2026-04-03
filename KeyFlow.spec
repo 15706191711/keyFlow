@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller：生成目录版 KeyFlow（console=False，data 写在 exe 同目录 \\data）。"""
+"""PyInstaller：生成单文件 KeyFlow.exe（console=False，data 写在 exe 同目录 \\data）。"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -35,13 +35,17 @@ pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 exe = EXE(
     pyz,
     a.scripts,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
     [],
-    exclude_binaries=True,
     name="KeyFlow",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=False,
+    upx_exclude=[],
+    runtime_tmpdir=None,
     console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
@@ -49,15 +53,4 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     icon=str(_root / "assets" / "keyflow.ico"),
-)
-
-coll = COLLECT(
-    exe,
-    a.binaries,
-    a.zipfiles,
-    a.datas,
-    strip=False,
-    upx=False,
-    upx_exclude=[],
-    name="KeyFlow",
 )
